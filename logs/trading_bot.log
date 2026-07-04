@@ -1,0 +1,42 @@
+2026-07-04 18:05:28 | DEBUG    | trading_bot | Logging initialized. Detailed logs are written to c:\Users\samar\OneDrive\Desktop\Pram\trading_bot\trading_bot\logs\trading_bot.log
+2026-07-04 18:29:04 | DEBUG    | trading_bot | Logging initialized. Detailed logs are written to c:\Users\samar\OneDrive\Desktop\Pram\trading_bot\trading_bot\logs\trading_bot.log
+2026-07-04 18:42:33 | DEBUG    | trading_bot | Logging initialized. Detailed logs are written to c:\Users\samar\OneDrive\Desktop\Pram\trading_bot\trading_bot\logs\trading_bot.log
+2026-07-04 18:42:33 | INFO     | trading_bot | Initialized Binance client (mode=FUTURES TESTNET)
+2026-07-04 18:43:11 | INFO     | trading_bot | Placing LIMIT BUY order for BTCUSDT (qty=1.0, price=2189.0, TIF=GTC)
+2026-07-04 18:43:11 | INFO     | trading_bot | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 1.0, 'price': 2189.0, 'timeInForce': 'GTC'}
+2026-07-04 18:43:12 | ERROR    | trading_bot | Binance API error while placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 1.0, 'price': 2189.0, 'timeInForce': 'GTC'}
+Traceback (most recent call last):
+  File "c:\Users\samar\OneDrive\Desktop\Pram\trading_bot\trading_bot\bot\client.py", line 122, in create_order
+    response = self.client.futures_create_order(**params)
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 7948, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 148, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 111, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 120, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1109): Invalid account.
+2026-07-04 18:43:12 | ERROR    | trading_bot | Order placement failed: Binance API error (-1109): Invalid account.
+2026-07-04 18:43:39 | INFO     | trading_bot | Placing MARKET BUY order for BTCUSDT (qty=1.0)
+2026-07-04 18:43:39 | INFO     | trading_bot | Sending order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 1.0}
+2026-07-04 18:43:39 | ERROR    | trading_bot | Binance API error while placing order: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 1.0}
+Traceback (most recent call last):
+  File "c:\Users\samar\OneDrive\Desktop\Pram\trading_bot\trading_bot\bot\client.py", line 122, in create_order
+    response = self.client.futures_create_order(**params)
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 7948, in futures_create_order
+    return self._request_futures_api("post", "order", True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 148, in _request_futures_api
+    return self._request(method, uri, signed, force_params, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 111, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\samar\AppData\Local\Programs\Python\Python313\Lib\site-packages\binance\client.py", line 120, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1109): Invalid account.
+2026-07-04 18:43:39 | ERROR    | trading_bot | Order placement failed: Binance API error (-1109): Invalid account.
